@@ -1,5 +1,5 @@
 """Regenerates the README screenshots from the demo build: python scripts/screenshots.py (needs: pip install playwright, npm install in ui/)."""
-import functools, http.server, os, socketserver, subprocess, sys, tempfile, threading
+import functools, http.server, os, socketserver, subprocess, tempfile, threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent; out = ROOT / "docs" / "images"

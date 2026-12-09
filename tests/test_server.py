@@ -180,7 +180,7 @@ def test_reconnect_replays_missed_events(tmp_path):
     app, _ = make_app(tmp_path)
     with client(app) as c:
         ws = connect(c)
-        hello = ws.receive_json()
+        ws.receive_json()
         ws.send_json({"type": "say", "text": "volume 30 koro"})
         _, seen = read_until(ws, "turn.end")
         OPEN.pop().__exit__(None, None, None)

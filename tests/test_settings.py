@@ -309,7 +309,7 @@ def test_app_update_over_the_socket(tmp_path, monkeypatch):
         ws = connect(c)
         ws.receive_json()
         ws.send_json({"type": "app.update", "data": base64.b64encode(b.getvalue()).decode()})
-        n = wait_for(ws, "settings.notice")
+        wait_for(ws, "settings.notice")
         n2 = wait_for(ws, "settings.notice")
         assert "0.3.0" in n2["data"]["message"] and "0.4.0" in n2["data"]["message"]
         assert called["raw"] == b.getvalue()
