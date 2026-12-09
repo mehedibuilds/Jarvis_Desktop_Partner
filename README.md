@@ -1,6 +1,6 @@
 # JARVIS Desktop Partner
 
-**A voice-first AI assistant for your Windows PC that speaks Bangla, runs on free model tiers, and asks before it does anything risky.**
+**A voice-first Windows assistant whose AI model can never approve its own actions. Your voice can ask. Only your click can approve anything risky.**
 
 ![JARVIS dashboard in demo mode, with the Research agent working](docs/images/dashboard-working.png)
 
@@ -8,18 +8,20 @@
 
 ![license](https://img.shields.io/badge/license-MIT-blue) ![python](https://img.shields.io/badge/python-3.11%2B-3776ab) ![platform](https://img.shields.io/badge/platform-Windows-0078d4) ![cost](https://img.shields.io/badge/running%20cost-%240-2ea44f)
 
-Say "Jarvis, ভলিউম ত্রিশ করো" and the volume changes. Say "Jarvis, open VS Code and Chrome" and both open. Say "shut the PC down in 30 minutes" and it counts down, refuses if a window has unsaved work, and waits for you to click Allow.
+It works in any language you give it, and ships with Bangla. Say "Jarvis, ভলিউম ত্রিশ করো" and the volume changes. Say "Jarvis, open VS Code and Chrome" and both open. Say "shut the PC down in 30 minutes" and it counts down, refuses if a window has unsaved work, and waits for you to click Allow.
 
-I built it because the assistants I tried either needed a paid plan, understood Bangla badly, or could do anything on my machine with one wrong guess. This one treats permission as a code problem, not a prompt problem.
+I built it because voice agents have a problem text agents do not: anyone, or anything, in the room can talk. A YouTube video, a TV or a visitor can say "Hey Jarvis, shut down". So the model here only proposes. Plain Python code and your mouse click decide.
 
 ## Why it is different
 
-- **The model never decides what is allowed.** Every tool call goes through a small rules engine in plain Python with five tiers, from "just do it" to "never". A tool with no tier is treated as high-risk. The model can ask; it cannot approve.
-- **Bangla first.** Gemini hears Bangla far better than plain Whisper, so it goes first and Groq Whisper is the backup. Edge neural voices speak back for free.
-- **Costs nothing to run.** A router maps roles (`fast`, `smart`, `long`, `private`) to chains of free tiers. When one is rate limited the next one answers.
+- **The model cannot approve anything.** Every tool call goes through a small rules engine with five tiers, from "just do it" to "never". A tool with no tier is treated as high-risk.
+- **Approvals are a click, never a voice command.** Risky actions (shutdown, restart) wait for a tap on the approval card. Nobody can approve one by speaking.
+- **Outside text locks the risky tools.** After the session reads a web page, a window title or another agent's answer, high-risk actions are blocked and reversible ones need a tap. A hidden "ignore previous instructions" line cannot reach them.
+- **Costs nothing to run.** A router maps roles to chains of free tiers (Groq, Cerebras, Gemini, NVIDIA NIM, OpenRouter), with an optional local Ollama model. When one is rate limited the next answers.
 - **Common commands skip the model.** "Lock the PC", "volume 30", "next song" are matched exactly and run in milliseconds, with no API call.
-- **Approvals are never given by voice.** A TV or someone in the room cannot approve a shutdown. You click.
-- **Keys stay on your PC.** They live in Windows Credential Manager. The app can add or remove a key but never read one back.
+- **Windows native.** 13 PC-control tools over MCP, an unsaved-work check before shutdown, and keys kept in Windows Credential Manager. The app can add or remove a key but never read one back.
+
+Read what it does **not** protect against in [THREAT_MODEL.md](THREAT_MODEL.md). Low-risk actions such as volume, lock and opening an allowed app still run on voice alone, which is why owner voice authentication is on the roadmap.
 
 ## Quick start
 
