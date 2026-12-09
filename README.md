@@ -2,9 +2,9 @@
 
 **A voice-first Windows assistant whose AI model can never approve its own actions. Your voice can ask. Only your click can approve anything risky.**
 
-![JARVIS dashboard in demo mode, with the Research agent working](docs/images/dashboard-working.png)
+![A shutdown request waits for a click: the dashboard in demo mode](docs/images/demo.gif)
 
-<sub>The dashboard in demo mode (simulated events, no keys needed). Agents on the left, the orb in the middle, live monitoring on the right.</sub>
+<sub>Demo mode (simulated events, no keys needed): a risky request stops at an approval card and only runs after a click.</sub>
 
 ![license](https://img.shields.io/badge/license-MIT-blue) ![python](https://img.shields.io/badge/python-3.11%2B-3776ab) ![platform](https://img.shields.io/badge/platform-Windows-0078d4) ![cost](https://img.shields.io/badge/running%20cost-%240-2ea44f)
 
@@ -56,6 +56,8 @@ flowchart LR
 The brain is a LangGraph (`reflex → plan → gate → approve → execute`) behind a local WebSocket. The dashboard is React and shows only what the brain really reports. More in [docs/architecture.md](docs/architecture.md).
 
 ## The agents
+
+![Dashboard in demo mode, with the Research agent working](docs/images/dashboard-working.png)
 
 | Agent | Status |
 | --- | --- |
