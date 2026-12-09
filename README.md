@@ -6,6 +6,8 @@
 
 <sub>Demo mode (simulated events, no keys needed): a risky request stops at an approval card and only runs after a click.</sub>
 
+**Real run, not a simulation:** [watch the 40 second voice demo](docs/demo.mp4) (hands-free, Bangla and English, live tool calls on the dashboard).
+
 ![license](https://img.shields.io/badge/license-MIT-blue) ![python](https://img.shields.io/badge/python-3.11%2B-3776ab) ![platform](https://img.shields.io/badge/platform-Windows-0078d4) ![cost](https://img.shields.io/badge/running%20cost-%240-2ea44f)
 
 It works in any language you give it, and ships with Bangla. Say "Jarvis, ভলিউম ত্রিশ করো" and the volume changes. Say "Jarvis, open VS Code and Chrome" and both open. Say "shut the PC down in 30 minutes" and it counts down, refuses if a window has unsaved work, and waits for you to click Allow.
