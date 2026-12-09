@@ -1,0 +1,14 @@
+# Apps JARVIS may open. Anything not listed here cannot be launched.
+# `cmd` runs via `start`, so App Paths names (chrome, code) and full paths both work.
+# `window` is a substring of the window title used to verify the app opened.
+# `aliases` are the words you might say (English or Banglish).
+
+apps:
+  vscode:   {cmd: "code",       window: "Visual Studio Code", aliases: ["vs code", "code", "vscode"]}
+  chrome:   {cmd: "chrome",     window: "Google Chrome",      aliases: ["chrome", "browser", "google chrome", "chrome browser", "web browser"]}
+  explorer: {cmd: "explorer",   window: "File Explorer",      aliases: ["file explorer", "explorer", "files"]}
+  notepad:  {cmd: "notepad",    window: "Notepad",            aliases: ["notepad"]}
+  terminal: {cmd: "wt",         window: "Terminal",           aliases: ["terminal", "powershell"]}
+  calculator: {cmd: "calc",     window: "Calculator",         aliases: ["calculator", "calc"]}
+  spotify:  {cmd: "spotify:",   window: "Spotify",            aliases: ["spotify", "gaan", "music"]}
+  settings: {cmd: "ms-settings:", window: "Settings",         aliases: ["settings"]}

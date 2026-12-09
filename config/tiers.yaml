@@ -1,0 +1,49 @@
+# Permission tier for every tool JARVIS may call. The policy engine reads
+# ONLY this file; it never trusts a tool server's own description.
+#
+#   0 read        auto
+#   1 reversible  auto + logged (needs a tap if the session read web/email content)
+#   2 consequential   tap to confirm
+#   3 high-risk   fingerprint; blocked in a tainted session
+#   4 forbidden   always denied
+#
+# A tool missing from this file is treated as tier 3 (fail closed).
+# `taints: true` marks the session tainted after the tool runs, because its
+# output contains text JARVIS did not write (web pages, files, emails).
+# `escalate` raises the tier when an argument matches a regex.
+
+tools:
+  # pc_control server
+  system_status:       {tier: 0}
+  list_windows:        {tier: 0, taints: true}   # window titles are text JARVIS did not write (web page titles, documents)
+  cancel_shutdown:     {tier: 0}
+  lock_pc:             {tier: 1}
+  sleep_pc:            {tier: 1}
+  set_volume:          {tier: 1}
+  change_volume:       {tier: 1}
+  toggle_mute:         {tier: 1}
+  media_key:           {tier: 1}
+  open_app:            {tier: 1}
+  focus_window:        {tier: 1}
+  shutdown_pc:
+    tier: 2
+    escalate:
+      # anything that is not clearly false (the tool's own parser also accepts yes/on/y/t/1.0): skipping the unsaved-work check
+      - {arg: force, pattern: '(?i)^(?!(false|f|0|0\.0|no|n|off|none|null)?$)', tier: 3}
+  restart_pc:
+    tier: 2
+    escalate:
+      - {arg: force, pattern: '(?i)^(?!(false|f|0|0\.0|no|n|off|none|null)?$)', tier: 3}
+
+  # Sara, the user's other agent (brain/sara.py); her answer is text JARVIS did not write
+  ask_sara:            {tier: 1, taints: true}
+
+  # built-in memory tools (brain/memory.py)
+  search_memory:       {tier: 0}
+  remember:            {tier: 1}
+  forget:              {tier: 1}
+
+forbidden:
+  - export_secrets
+  - disable_firewall
+  - edit_policy

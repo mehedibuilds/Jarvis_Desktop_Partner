@@ -1,0 +1,38 @@
+# Roles -> provider chains. JARVIS code only ever asks for a role.
+# Within a role, deployments are tried in the order listed; a deployment
+# whose key or model env var is empty is skipped. A 429 puts that
+# deployment on cooldown and the next one is used.
+#
+# `model` and `api_key` values of the form env:NAME are read from .env.
+
+roles:
+  fast:      # intent, routine planner turns, short replies
+    - {model: "groq/env:GROQ_FAST_MODEL",          api_key: "env:GROQ_API_KEY"}
+    - {model: "cerebras/env:CEREBRAS_FAST_MODEL",  api_key: "env:CEREBRAS_API_KEY"}
+    - {model: "gemini/env:GEMINI_FAST_MODEL",      api_key: "env:GEMINI_API_KEY"}
+    - {model: "openrouter/env:OPENROUTER_FREE_MODEL", api_key: "env:OPENROUTER_API_KEY"}
+
+  smart:     # multi-step plans, escalation after two failed tool calls
+    - {model: "cerebras/env:CEREBRAS_SMART_MODEL", api_key: "env:CEREBRAS_API_KEY"}
+    - {model: "nvidia_nim/env:NIM_SMART_MODEL",    api_key: "env:NVIDIA_NIM_API_KEY"}
+    - {model: "gemini/env:GEMINI_LONG_MODEL",      api_key: "env:GEMINI_API_KEY"}
+    - {model: "openrouter/env:OPENROUTER_FREE_MODEL", api_key: "env:OPENROUTER_API_KEY"}
+
+  long:      # long pages, PDFs, big files
+    - {model: "gemini/env:GEMINI_LONG_MODEL",      api_key: "env:GEMINI_API_KEY"}
+    - {model: "nvidia_nim/env:NIM_SMART_MODEL",    api_key: "env:NVIDIA_NIM_API_KEY"}
+
+  private:   # anything with personal data: local first, never NIM/OpenRouter
+    - {model: "ollama_chat/env:OLLAMA_PRIVATE_MODEL", api_base: "http://localhost:11434"}
+
+# When every deployment in a role is cooling down, borrow from these roles.
+fallbacks:
+  fast: [smart]
+  smart: [fast]
+  long: [smart]
+
+router:
+  num_retries: 1
+  allowed_fails: 3       # one odd error must not take a provider out of the chain
+  cooldown_time: 60      # seconds a rate-limited deployment is skipped
+  timeout: 25            # a hung free model falls through to the next one sooner

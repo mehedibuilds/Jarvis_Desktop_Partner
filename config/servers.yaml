@@ -1,0 +1,8 @@
+# MCP tool servers JARVIS starts and talks to over stdio.
+# Paths are relative to the repo root. Add Windows-MCP and Playwright MCP
+# here in Phase 1 week 2, and add their tools to tiers.yaml first.
+
+servers:
+  pc_control:
+    command: python
+    args: ["-m", "mcp_servers.pc_control.server"]
