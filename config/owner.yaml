@@ -1,11 +1,12 @@
 # Who JARVIS serves. Loaded once, the first time JARVIS starts with an empty memory, and saved as
 # ordinary memories you can edit in Settings, Memory. Deleting them later does not bring them back.
 # Everything here is sent to the AI model with each request, so keep it to what you are happy to share.
-name: Mehedi                 # how JARVIS refers to you in its instructions
+# Replace the placeholders below with your own details before the first start.
+name: Friend                 # how JARVIS refers to you in its instructions
 facts:
-  - {kind: identity,   text: "Name is Md. Mehedi Hasan, goes by Mehedi"}
-  - {kind: identity,   text: "Mehedi built JARVIS himself. He is JARVIS's creator and the only person it serves"}
-  - {kind: identity,   text: "BSc engineering student at an English-medium university"}
-  - {kind: preference, text: "Chats casually in Banglish; wants JARVIS to speak Bangla; app text stays English"}
-  - {kind: preference, text: "Wants JARVIS to act like Iron Man's JARVIS: calm, precise, dry wit, addresses him as sir"}
-  - {kind: fact,       text: "Builds projects: JARVIS (voice AI assistant), Mezora (QR restaurant ordering), Rupovia (web agency)"}
+  - {kind: identity,   text: "Name is Your Name, goes by Friend"}
+  - {kind: identity,   text: "Friend installed JARVIS and is the only person it serves"}
+  - {kind: preference, text: "Prefers short, direct answers"}
+  - {kind: preference, text: "Wants JARVIS to act like Iron Man's JARVIS: calm, precise, dry wit"}
+  - {kind: preference, text: "Speaks English; change this line to the language you want JARVIS to use"}
+  - {kind: fact,       text: "Add what you work on here, for example: building a personal website"}

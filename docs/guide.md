@@ -41,7 +41,7 @@ JARVIS speaks as a calm, formal butler and calls you "sir" (change it in Setting
 
 ## Memory
 
-On first start JARVIS is told who built it from `config/owner.yaml` (edit that file to describe yourself; it is read once, and what you delete in Settings stays deleted). JARVIS saves lasting things you tell it (name, how to address you, projects, preferences) in a small SQLite file at `%USERPROFILE%\.jarvis\memory.db`. About 200 tokens of it ride along with each request; the rest is found with the `search_memory` tool. You can add, delete or clear everything in Settings, Memory. Only things you said are saved; passwords, keys and card numbers are refused. Search uses SQLite FTS5 and falls back to basic search if your Python lacks it (JARVIS-Doctor tells you which).
+On first start JARVIS is told who built it from `config/owner.yaml` (edit that file to describe yourself before the first start; it is read once, and what you delete in Settings stays deleted). JARVIS saves lasting things you tell it (name, how to address you, projects, preferences) in a small SQLite file at `%USERPROFILE%\.jarvis\memory.db`. About 200 tokens of it ride along with each request; the rest is found with the `search_memory` tool. You can add, delete or clear everything in Settings, Memory. Only things you said are saved; passwords, keys and card numbers are refused. Search uses SQLite FTS5 and falls back to basic search if your Python lacks it (JARVIS-Doctor tells you which).
 
 ## Voice
 

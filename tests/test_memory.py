@@ -221,10 +221,10 @@ def test_seed_once_saves_starting_facts_and_never_again(mem):
 def test_owner_file_is_valid_and_every_fact_is_storable(tmp_path):
     from brain.serve import load_owner
     owner = load_owner(ROOT / "config" / "owner.yaml")
-    assert owner["name"] == "Mehedi" and len(owner["facts"]) >= 5
+    assert owner["name"] and len(owner["facts"]) >= 5
     m = Memory(tmp_path / "o.db")
     assert m.seed_once(owner["facts"]) == len(owner["facts"])
-    assert "Mehedi" in m.core_profile() and m.core_profile().splitlines()[0].startswith("- ")
+    assert owner["name"] in m.core_profile() and m.core_profile().splitlines()[0].startswith("- ")
     m.close()
     assert load_owner(tmp_path / "missing.yaml") == {}
     (tmp_path / "bad.yaml").write_text("a: [unclosed")
