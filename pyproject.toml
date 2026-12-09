@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jarvis"
+version = "0.11.1"
+description = "JARVIS: a secure, Bangla-speaking personal AI agent that runs on free LLM tiers"
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=1.2",
+    "litellm>=1.80",
+    "mcp>=2.3",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "psutil>=5.9",
+    "httpx>=0.27",
+    "keyring>=25",
+    "starlette>=0.40",
+    "uvicorn>=0.30",
+    "websockets>=12",
+    "edge-tts>=7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[project.scripts]
+jarvis = "brain.cli:main"
+jarvis-serve = "brain.serve:main"
+
+[tool.setuptools]
+packages = ["brain", "brain.policy", "brain.voice", "mcp_servers", "mcp_servers.pc_control"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

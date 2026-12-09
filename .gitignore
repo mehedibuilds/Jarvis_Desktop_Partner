@@ -1,0 +1,19 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+data/
+*.egg-info/
+.pytest_cache/
+
+# desktop app
+ui/node_modules/
+ui/dist/
+ui/shots/
+ui/src-tauri/target/
+ui/src-tauri/gen/
+
+# local scratch
+data/
+shots*/
+*.log
